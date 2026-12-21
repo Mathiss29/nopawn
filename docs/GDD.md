@@ -1,9 +1,9 @@
 # NO PAWN — Game Design Document
 
-_Version 0.1 · 21/12/2026 · directeur créatif : Mathis · rédaction : Claude_
+_Version 0.2 · 21/12/2026 · directeur créatif : Mathis · rédaction : Claude_
 
 Ce document ne contient que ce que Mathis a décidé. Tout le reste est dans
-**Questions ouvertes** (section 11), avec des options et une recommandation.
+**Questions ouvertes** (section 12), avec des options et une recommandation.
 Il est court exprès : il grandira au fil des décisions.
 
 ---
@@ -17,6 +17,11 @@ dans une ville, on échappe à la police et aux gangs, et on bâtit un empire en
 Référence d'inspiration : ROB RUN (Kefir). NO PAWN en est une version **solo et
 originale** : on garde l'énergie « braquage puis fuite », on ne reprend ni ses
 noms, ni sa structure multijoueur, ni son décor tel quel (voir section 10).
+
+**Héros** : un personnage fixe, avec peu de dialogues.
+
+**Histoire** : un fil léger, quelques missions qui racontent la montée en
+puissance ; le reste est du jeu libre.
 
 ## 2. Piliers
 
@@ -42,11 +47,26 @@ noms, ni sa structure multijoueur, ni son décor tel quel (voir section 10).
 - **En ville** : les cibles des braquages et les **commerces** du joueur.
 - **Dans le désert** : routes de fuite, contrebande, coups hors ville (exemples
   à confirmer : convois, stations-service, labos isolés).
+- **Cycle jour/nuit** : la nuit, moins de témoins mais plus de police.
+- **Style visuel** : stylisé sombre, néons dans la ville, désert brûlé. À
+  confirmer avec une planche d'exemples.
 
-## 5. Menaces
+## 5. Argent
+
+- **Argent sale = billets** qu'on a sur soi. Ils servent au marché noir : armes,
+  receleurs.
+- **Argent propre = compte en banque**.
+- Les billets font partie de ce qu'on porte : perdus si on meurt en raid.
+  L'argent en banque est à l'abri.
+- Le passage des billets au compte en banque reste à définir (voir Q1).
+
+## 6. Menaces
 
 **Police IA**
 - Niveau de recherche à **3 crans**.
+- La recherche se déclenche quand un **témoin ou un policier** voit le crime.
+- Les commerces braqués ont une **alarme silencieuse** : la police arrive après
+  un délai, ce qui crée le compte à rebours du braquage.
 - Plus tard : police qui « enquête » (plaques, témoins, garage soupçonné).
 
 **Gangs IA**
@@ -57,22 +77,26 @@ noms, ni sa structure multijoueur, ni son décor tel quel (voir section 10).
 - Un commerce peut subir une **attaque** (gang) ou une **perquisition** (police) :
   production volée, fermeture temporaire, amende.
 - Un commerce n'est **jamais perdu**.
+- Jauge de « chaleur » qui déclencherait ces événements : à voir **après la
+  tranche**.
 
-## 6. Mort, blessures, survie
+## 7. Mort, blessures, survie
 
 - **Mort pendant un raid** : on perd tout ce qu'on porte. Jamais les commerces.
 - **Survie** : seulement les **blessures et les soins**. Pas de faim, pas de soif.
 - **Se rendre à la police** : décidé **après les premiers tests de la police**.
+- **Sauvegarde** : automatique en rentrant à sa planque ou au garage.
 
-## 7. Contrôles et sensations
+## 8. Contrôles et sensations
 
 - **Combat à pied** : caméra 3e personne **par-dessus l'épaule**, **visée libre**.
-- **Conduite** : cœur de la fuite. Leçon du premier essai : la conduite avait
-  beaucoup plu (physique, commandes, caméra), à retrouver.
+- **Conduite** : cœur de la fuite. **Arcade** (dérapages faciles), avec des
+  **dégâts visibles** qui obligent à réparer au garage. Leçon du premier essai :
+  la conduite avait beaucoup plu (physique, commandes, caméra), à retrouver.
 - **Réglages exposés dans un menu** (vitesses, caméra, conduite…) pour que Mathis
   ajuste le ressenti sans recoder.
 
-## 8. Tranche jouable (~15 minutes)
+## 9. Tranche jouable (~15 minutes)
 
 Objectif : une tranche **courte et soignée**. On ne va plus loin que quand Mathis
 la trouve bonne.
@@ -85,11 +109,13 @@ la trouve bonne.
 | Gang | 1 gang rival |
 | Combat | 3e personne épaule, visée libre |
 | Fin de raid | rejoindre le garage (ou une planque) |
+| Ambiance | de nuit |
+| Fin de la tranche | supérette braquée, police semée, voiture cachée au garage : écran de fin |
 
 Déroulé visé : sortir du garage → repérer la supérette → braquer → fuir en
 voiture → semer la police → rentrer au garage, cacher et réparer la voiture.
 
-## 9. Cadre de production
+## 10. Cadre de production
 
 - **Moteur** : Godot.
 - **Rôles** : Mathis décide et teste ; Claude conçoit, code et documente, en
@@ -101,7 +127,7 @@ voiture → semer la police → rentrer au garage, cacher et réparer la voiture
 - **Travail** : dans le cloud ; sur le PC de Mathis ponctuellement (perfs,
   visuels), avec son accord.
 
-## 10. Ce qu'on ne reprend pas de ROB RUN
+## 11. Ce qu'on ne reprend pas de ROB RUN
 
 - Pas de multijoueur, pas de police jouée par des humains, pas de clans.
 - Pas de remise à zéro hebdomadaire : les commerces sont permanents.
@@ -110,54 +136,18 @@ voiture → semer la police → rentrer au garage, cacher et réparer la voiture
   ROB RUN) : chez nous, les commerces sont en ville.
 - Aucun de ses noms (lieux, systèmes, objets).
 
-## 11. Questions ouvertes
+## 12. Questions ouvertes
 
-Pour chaque question : options lettrées, puis ma recommandation. Une réponse du
-type « Q1 A, Q2 C… » suffit.
+**Q1. Comment les billets deviennent-ils de l'argent en banque ?**
+- A. En les blanchissant dans ses commerces, avec une capacité par jour.
+- B. En les déposant à la banque contre une commission (une part est perdue).
+- C. Les deux : commission élevée à la banque, blanchiment moins cher dans les
+  commerces.
+- **Reco : A.** C'est ce qui donne un vrai rôle économique aux commerces. Pas
+  besoin de le trancher pour la tranche, qui peut se jouer avec les billets seuls.
 
-**Q1. Faut-il de l'argent sale et de l'argent propre ?**
-- A. Oui : le butin donne de l'argent sale, à blanchir dans ses commerces
-  (avec une capacité par jour).
-- B. Non : une seule monnaie.
-- C. Une seule monnaie dans la tranche, on décide pour la suite.
-- **Reco : C.** Le blanchiment relie bien coups et commerces, mais la tranche
-  n'en a pas besoin pour être bonne.
-
-**Q2. Une jauge de « chaleur » sur les commerces ?** (déclenche attaques ou
-perquisitions)
-- A. Oui : elle monte quand on abuse (blanchiment, voiture recherchée cachée…).
-- B. Non : attaques et perquisitions arrivent au hasard.
-- C. Pas dans la tranche ; on décide après.
-- **Reco : C.** Les risques sur les commerces sont décidés ; leur déclencheur
-  peut attendre.
-
-**Q3. Qu'est-ce qui fait « passer hors-la-loi » ?**
-- A. Mettre un masque.
-- B. Commettre le délit (arme sortie, vol) : la recherche monte s'il y a des
-  témoins ou des caméras.
-- C. Uniquement quand la police voit le délit.
-- **Reco : B.** Plus lisible qu'un simple témoin policier, et le masque est un
-  marqueur fort de ROB RUN.
-
-**Q4. Ambiance de la tranche ?**
-- A. Nuit (ce qui avait plu au premier essai).
-- B. Jour.
-- C. Cycle jour/nuit.
-- **Reco : A**, à confirmer avec des planches visuelles.
-
-**Q5. Comment sauvegarder ?**
-- A. Automatiquement en rentrant à sa planque ou à un commerce.
-- B. Sauvegarde libre à tout moment.
-- **Reco : A.** Ça donne du poids au retour à l'abri et à la perte de ce qu'on
-  porte.
-
-**Q6. Qu'est-ce qui marque la fin de la tranche ?**
-- A. Atteindre une somme qui débloque une amélioration du garage.
-- B. Une fin fixe après la fuite réussie.
-- C. Pas de fin : jeu libre.
-- **Reco : A.** Un objectif simple qui montre la boucle coup → commerce en entier.
-
-## 12. Plus tard (hors tranche)
+## 13. Plus tard (hors tranche)
 
 Boîte de nuit et autres commerces, police qui enquête (plaques), 2 à 3 gangs,
-diplomatie, coups dans le désert, receleur mobile, option « se rendre ».
+diplomatie, coups dans le désert, receleur mobile, option « se rendre »,
+jauge de chaleur des commerces, bijouterie débloquée en fin de tranche si elle tient.
