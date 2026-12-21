@@ -16,7 +16,7 @@ dans une ville, on échappe à la police et aux gangs, et on bâtit un empire en
 
 Référence d'inspiration : ROB RUN (Kefir). NO PAWN en est une version **solo et
 originale** : on garde l'énergie « braquage puis fuite », on ne reprend ni ses
-noms, ni sa structure multijoueur, ni son décor tel quel (voir section 10).
+noms, ni sa structure multijoueur, ni son décor tel quel (voir section 11).
 
 **Héros** : un personnage fixe, avec peu de dialogues.
 
